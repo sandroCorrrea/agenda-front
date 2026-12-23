@@ -690,6 +690,28 @@ const router = createRouter({
         perfilPermitido: TipoUsuario.ADMINISTRADOR,
         tituloCliente: 'Enviar Remessa'
       }
+    },
+    {
+      path: '/admin/bpe',
+      name: 'AdministradorBpeEmissoes',
+      component: () => import('@/presentation/pages/Bpe/PageBpeAdmin.vue'),
+      meta: {
+        requerAutenticacao: true,
+        perfilPermitido: TipoUsuario.ADMINISTRADOR,
+        requerContabilidade: true,
+        tituloCliente: 'BPe'
+      }
+    },
+    {
+      path: '/admin/bpe/:id',
+      name: 'AdministradorBpeEmissaoDetalhe',
+      component: () => import('@/presentation/pages/Bpe/PageBpeAdminDetalhe.vue'),
+      meta: {
+        requerAutenticacao: true,
+        perfilPermitido: TipoUsuario.ADMINISTRADOR,
+        requerContabilidade: true,
+        tituloCliente: 'Detalhe do BP-e'
+      }
     }
   ],
 })
@@ -742,6 +764,11 @@ router.beforeEach((to, _from, next) => {
   }
 
   if (to.meta.requerMaster === true && !isContabilidade(auth.usuario) && !menu.ehMaster) {
+    next(destinoAposMenu(menu.destinoSugerido, auth.usuario))
+    return
+  }
+
+  if (to.meta.requerContabilidade === true && !isContabilidade(auth.usuario)) {
     next(destinoAposMenu(menu.destinoSugerido, auth.usuario))
     return
   }

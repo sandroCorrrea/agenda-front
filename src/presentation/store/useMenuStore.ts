@@ -6,6 +6,7 @@ import type {
     MenuSessaoDTO
 } from "@/application/dto/Menu/MenuSessaoDTO";
 import { opcaoForaDoMenu } from "@/shared/utils/menuDestino";
+import { agruparBpeEmGestao } from "@/shared/utils/menuBpe";
 
 const chaveMenu = "agenda_auth_menu";
 
@@ -44,12 +45,14 @@ export const useMenuStore = defineStore("menu", () => {
     const temAlgumaOpcao = computed(() => opcoes.value.length > 0);
 
     function definirMenu(menu: MenuSessaoDTO) {
-        const modulosVisiveis = (Array.isArray(menu.modulos) ? menu.modulos : [])
-            .map((modulo) => ({
-                ...modulo,
-                opcoes: (modulo.opcoes ?? []).filter((opcao) => !opcaoForaDoMenu(opcao.rota_nome))
-            }))
-            .filter((modulo) => modulo.opcoes.length > 0);
+        const modulosVisiveis = agruparBpeEmGestao(
+            (Array.isArray(menu.modulos) ? menu.modulos : [])
+                .map((modulo) => ({
+                    ...modulo,
+                    opcoes: (modulo.opcoes ?? []).filter((opcao) => !opcaoForaDoMenu(opcao.rota_nome))
+                }))
+                .filter((modulo) => modulo.opcoes.length > 0)
+        );
         const destino = menu.destino_sugerido;
         const destinoVisivel =
             destino && opcaoForaDoMenu(destino.rota_nome)

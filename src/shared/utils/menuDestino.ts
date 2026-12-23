@@ -8,7 +8,8 @@ type OpcaoMenu = {
 
 /** Telas filhas sem código próprio usam a opção pai no guard e no item ativo. */
 const ROTAS_SOB_OPCAO: Record<string, string> = {
-    AdministradorCaspHistorico: "AdministradorCaspRemessa"
+    AdministradorCaspHistorico: "AdministradorCaspRemessa",
+    AdministradorBpeEmissaoDetalhe: "AdministradorBpeEmissoes"
 };
 
 /** A API ainda pode devolver esta rota até o menu ser atualizado no servidor. */
@@ -21,6 +22,7 @@ export function opcaoForaDoMenu(rotaNome: string | null | undefined): boolean {
 /** O menu da API ainda pode dizer Histórico. Na tela essa entrada envia a remessa. */
 export function rotuloOpcaoMenu(opcao: { rota_nome: string; label: string }): string {
     if (opcao.rota_nome === "AdministradorCaspHistorico") return "Enviar Remessa";
+    if (opcao.rota_nome === "AdministradorBpeEmissoes") return "BPe";
     return opcao.label;
 }
 

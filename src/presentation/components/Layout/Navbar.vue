@@ -47,8 +47,10 @@ const modulosAutenticados = computed(() =>
             ...m,
             opcoes: [...(m.opcoes ?? [])]
                 .filter((o) => o.pode_visualizar)
+                .filter((o) => o.codigo !== "admin.bpe_emissoes" || auth.ehContabilidade)
                 .sort((a, b) => a.ordem - b.ordem)
         }))
+        .filter((m) => m.opcoes.length > 0)
 );
 
 const marcaDestino = computed(() => {

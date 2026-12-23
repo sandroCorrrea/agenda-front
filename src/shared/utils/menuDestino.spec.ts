@@ -24,4 +24,12 @@ describe("rotas do menu CASP", () => {
         expect(rotuloOpcaoMenu({ rota_nome: "AdministradorCaspHistorico", label: "Histórico" })).toBe("Enviar Remessa");
         expect(rotuloOpcaoMenu({ rota_nome: "AdministradorCaspRemessa", label: "Remessa" })).toBe("Remessa");
     });
+
+    it("usa a listagem BPe como pai do detalhe e o rótulo BPe", () => {
+        expect(rotaMenuDaTela("AdministradorBpeEmissaoDetalhe")).toBe("AdministradorBpeEmissoes");
+        expect(rotuloOpcaoMenu({ rota_nome: "AdministradorBpeEmissoes", label: "Emissões BP-e" })).toBe("BPe");
+        expect(
+            opcaoMenuAtiva({ rota_nome: "AdministradorBpeEmissoes" }, "AdministradorBpeEmissaoDetalhe")
+        ).toBe(true);
+    });
 });

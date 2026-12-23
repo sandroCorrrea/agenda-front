@@ -25,6 +25,7 @@ import { ParticipacaoRepository } from "@/infrastructure/repositories/Participac
 import { PoliticaRepository } from "@/infrastructure/repositories/PoliticaRepository";
 import { SicomRepository } from "@/infrastructure/repositories/SicomRepository";
 import { ReceitaOrcamentariaRepository } from "@/infrastructure/repositories/ReceitaOrcamentariaRepository";
+import { BpeAdminRepository } from "@/infrastructure/repositories/BpeAdminRepository";
 import { AuthMenuRepository } from "@/infrastructure/repositories/AuthMenuRepository";
 import { MenuRepository } from "@/infrastructure/repositories/MenuRepository";
 import { GrupoRepository } from "@/infrastructure/repositories/GrupoRepository";
@@ -61,6 +62,7 @@ const participacaoRepository = new ParticipacaoRepository(api);
 const politicaRepository = new PoliticaRepository(api);
 const sicomRepository = new SicomRepository();
 const receitaOrcamentariaRepository = new ReceitaOrcamentariaRepository(api);
+const bpeAdminRepository = new BpeAdminRepository(api);
 
 app.provide('IPessoaRepository', pessoaRespository);
 app.provide('IUsuarioRepository', usuarioRepository);
@@ -83,6 +85,7 @@ app.provide('IParticipacaoRepository', participacaoRepository);
 app.provide('IPoliticaRepository', politicaRepository);
 app.provide('ISicomRepository', sicomRepository);
 app.provide('IReceitaOrcamentariaRepository', receitaOrcamentariaRepository);
+app.provide('IBpeAdminRepository', bpeAdminRepository);
 
 const pinia = createPinia();
 app.use(pinia);
@@ -109,7 +112,11 @@ function prepararRequisicao(config: InternalAxiosRequestConfig): InternalAxiosRe
     const acceptAtual = Array.isArray(acceptBruto)
         ? acceptBruto.join(",")
         : String(acceptBruto ?? "");
-    if (!acceptAtual.toLowerCase().includes("application/pdf")) {
+    const acceptMinusculo = acceptAtual.toLowerCase();
+    if (
+        !acceptMinusculo.includes("application/pdf") &&
+        !acceptMinusculo.includes("application/zip")
+    ) {
         config.headers.Accept = "application/json";
     }
     if (!config.skipAuth && auth.token) {
